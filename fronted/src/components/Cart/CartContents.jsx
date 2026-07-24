@@ -33,7 +33,13 @@ const CartContents = () => {
               className="w-20 h-24  object-cover mr-4"
             />
             <div>
+              <h3>{product.name}</h3>
+              <p className="text-sm text-gray-700">{product.price}</p>
                 
+                <div className="flex items-center mt-2">
+                    <button></button>
+                    <button></button>
+                </div>
             </div>
           </div>
         </div>
