@@ -4,7 +4,7 @@ import CartContents from "../Cart/CartContents";
 const CartDrawer = ({ drawerOpen, toggleCartDrawer }) => {
   return (
     <div
-      className={`fixed top-0 right-0 w-3/4 sm:w-1/2 md:w-1/4 h-full bg-white shadow-lg transform transition-transform duration-300 flex flex-col z-50 ${drawerOpen ? "translate-x-0" : "translate-x-full"}`}
+      className={`fixed top-0 right-0 w-3/4 sm:w-1/2 md:w-[30rem] h-full bg-white shadow-lg transform transition-transform duration-300 flex flex-col z-50 ${drawerOpen ? "translate-x-0" : "translate-x-full"}`}
     >
       {/* Close Button */}
       <div className="flex justify-end p-4">
@@ -13,7 +13,7 @@ const CartDrawer = ({ drawerOpen, toggleCartDrawer }) => {
         </button>
       </div>
       {/* Cart Content For scrollable*/}
-      <div className="flex flex-grow p-4 overflow-y-auto">
+      <div className="flex flex-col flex-grow p-4 overflow-y-auto">
         <h2 className="text-xl font-extrabold mb-4">Your Cart</h2>
         {/* Components For Cart Content */}
         <CartContents />

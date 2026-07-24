@@ -10,6 +10,10 @@ import { useState } from "react";
 
 const Navbar = () => {
   const [drawerOpen, setDrawerOpen] = useState(false);
+  const [navDrawerOpen, setNavDrawerOpen] = useState(false);
+  const toggleNavDrawer = () => {
+    setNavDrawerOpen(!navDrawerOpen);
+  };
   const toggleCartDrawer = () => {
     setDrawerOpen(!drawerOpen);
   };
@@ -67,14 +71,19 @@ const Navbar = () => {
           <div className="overflow-hidden">
             <Searchbar />
           </div>
-
-          <button className="md:hidden">
+          
+          <button onClick={toggleNavDrawer} className="md:hidden">
             <HiBars3BottomRight className="h-6 w-6 text-gray-600" />
           </button>
         </div>
       </nav>
 
       <CartDrawer toggleCartDrawer={toggleCartDrawer} drawerOpen={drawerOpen} />
+
+      {/* Moblie Navigations  */}
+      <div className={`fixed top-0 `}>
+        
+      </div>
     </>
   );
 };
