@@ -1,3 +1,4 @@
+import Footer from "../Common/Footer"
 import Header from "../Common/Header"
 
 const UserLayout = () => {
@@ -9,6 +10,7 @@ const UserLayout = () => {
   {/* {"Main Section"} */}
 
   {/* {"Footer Section"} */}
+  <Footer />
   </>
   )
 
