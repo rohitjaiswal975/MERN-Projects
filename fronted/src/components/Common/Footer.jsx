@@ -110,7 +110,8 @@ const Footer = () => {
           </p>
         </div>
       </div>
-      <div className="container mx-auto mt-12 px-4 lg:px-0 boredr-t border-gray-200 pt-6 ">
+      <hr className="mt-3"/>
+      <div className="container mx-auto mt-2 px-4 lg:px-0 boredr-t border-gray-200 pt-6 ">
             <p className="text-gray-500 text-sm tracking-tighter text-center">ALL Right Reserved</p>
       </div>
     </footer>
