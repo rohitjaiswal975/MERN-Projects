@@ -1,6 +1,7 @@
 import UserLayout from './components/Layout/UserLayout'
 import './index.css'
 import {BrowserRouter , Route , Routes } from "react-router-dom"
+import Home from './pages/Home'
 
 
 function App () {
@@ -8,7 +9,9 @@ function App () {
   return (
     <BrowserRouter>
     <Routes>
-      <Route path='/' element={<UserLayout />} />
+      <Route path='/' element={<UserLayout />} >
+      <Route index element={<Home />} />
+      </Route>
     </Routes>
     </BrowserRouter>
   )
