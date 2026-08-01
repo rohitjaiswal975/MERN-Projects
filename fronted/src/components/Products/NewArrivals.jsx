@@ -104,16 +104,18 @@ const NewArrivals = () => {
   const handleMouseDown = (e) => {
     setIsDragging(true);
     setStartX(e.pageX - scrollRef.current.offsetLeft);
-    setScrollLeft(scrollRef.current.scrollLeft)
+    setScrollLeft(scrollRef.current.scrollLeft);
   };
 
   const handleMouseMove = (e) => {
-      if(!isDragging) return ;
-      const x = e.pageX - scrollRef.current.offsetLeft
-      const walk = x - startX
-      scrollRef.current.scrollLeft = scrollLeft - walk
+    if (!isDragging) return;
+    const x = e.pageX - scrollRef.current.offsetLeft;
+    const walk = x - startX;
+    scrollRef.current.scrollLeft = scrollLeft - walk;
   };
-  const handleMouseUp = () => {};
+  const handleMouseUp = () => {
+    setIsDragging(false);
+  };
   const handleMouseLeave = () => {};
 
   const scroll = (direction) => {
@@ -145,6 +147,7 @@ const NewArrivals = () => {
     if (container) {
       container.addEventListener("scroll", updateScrollButtons);
       updateScrollButtons();
+      return () => container.removeEventListner("scroll", updateScrollButtons);
     }
   }, []);
 
@@ -182,7 +185,7 @@ const NewArrivals = () => {
         onMouseMove={handleMouseMove}
         onMouseUp={handleMouseUp}
         onMouseLeave={handleMouseLeave}
-        className="container mx-auto overflow-x-scroll flex space-x-6 relative"
+        className={`container mx-auto overflow-x-scroll flex space-x-6 relative ${isDragging ? "cursor-grabbing" : "cursor-grab"}`}
       >
         {newArrivals.map((product, index) => (
           <div
@@ -193,6 +196,7 @@ const NewArrivals = () => {
               src={product.images[0]?.url}
               alt={product.images[0]?.allText}
               className="w-full h-[500px] object-cover rounded-lg"
+              draggable={false}
             />
             <div className="absolute bottom-0 left-0 right-0 bg-black/20 backdrop-blur-md text-white p-4 rounded-b-lg">
               <Link to={`/product/${product._id}`} className="block">
